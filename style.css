@@ -1,0 +1,92 @@
+let yesSize = 1;
+let globalUserName = "";
+
+function nextScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+}
+
+function saveName() {
+    const nameInput = document.getElementById('userName').value;
+    if (nameInput.trim() === "") return alert("Please enter a name!");
+    globalUserName = nameInput;
+    document.getElementById('display-name').innerText = "Hi " + globalUserName + "! What would you like to do?";
+    nextScreen('screen-choices');
+}
+
+function checkMessage() {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('msg')) {
+        nextScreen('screen-ask');
+    } else {
+        alert("Walang message na nakita! Gawa ka muna o gamitin ang link na sinend sa'yo.");
+    }
+}
+
+function generateLink() {
+    const msg = document.getElementById('custom-message').value;
+    const btn = document.getElementById('create-btn');
+
+    if (btn.innerText === "Return to Start") {
+        resetAll();
+        return;
+    }
+
+    if (!msg) return alert("Write something first!");
+    
+    // I-encode yung message at yung sender name para kasama sa link
+    const data = {
+        message: msg,
+        sender: globalUserName
+    };
+    
+    const encodedData = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+    const shareUrl = window.location.origin + window.location.pathname + "?msg=" + encodedData;
+    
+    navigator.clipboard.writeText(shareUrl).then(() => {
+        document.getElementById('link-status').innerText = "Link copied! Send it to your friend.";
+        btn.innerText = "Return to Start";
+    });
+}
+
+function moveNo() {
+    const noBtn = document.getElementById('no-btn');
+    const yesBtn = document.getElementById('yes-btn');
+    
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+
+    const clone = noBtn.cloneNode(true);
+    clone.classList.add('no-clone');
+    clone.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+    clone.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+    document.body.appendChild(clone);
+
+    yesSize += 0.15;
+    yesBtn.style.transform = `translate(-120%, -50%) scale(${yesSize})`;
+}
+
+function showLetter() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const encodedData = urlParams.get('msg');
+    
+    try {
+        const decodedData = JSON.parse(decodeURIComponent(escape(atob(encodedData))));
+        document.getElementById('letter-content').innerText = decodedData.message;
+        document.getElementById('letter-from').innerText = "From: " + decodedData.sender;
+    } catch (e) {
+        document.getElementById('letter-content').innerText = "Oops! Error loading message.";
+    }
+    
+    nextScreen('screen-letter');
+    document.querySelectorAll('.no-clone').forEach(el => el.remove());
+}
+
+function resetAll() {
+    // Tatanggalin ang URL parameters para malinis ang simula
+    window.location.href = window.location.origin + window.location.pathname;
+}

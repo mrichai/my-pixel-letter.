@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Mail</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container" id="game-container">
+        <div id="screen-greetings" class="screen active">
+            <div class="window">
+                <div class="title-bar"><span>✿</span><span class="close-x">x</span></div>
+                <h1>Hello! Welcome.</h1>
+                <button onclick="nextScreen('screen-name')">Next</button>
+            </div>
+        </div>
+
+        <div id="screen-name" class="screen">
+            <div class="window">
+                <div class="title-bar"><span>✿</span><span class="close-x">x</span></div>
+                <p>What name do you prefer?</p>
+                <input type="text" id="userName" placeholder="Enter name...">
+                <button onclick="saveName()">Confirm</button>
+            </div>
+        </div>
+
+        <div id="screen-choices" class="screen">
+            <div class="window">
+                <div class="title-bar"><span>✿</span><span class="close-x">x</span></div>
+                <h2 id="display-name"></h2>
+                <div class="choice-btns">
+                    <button onclick="nextScreen('screen-create')">Create a Message</button>
+                    <button onclick="checkMessage()">Open a Message</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-create" class="screen">
+            <div class="window">
+                <div class="title-bar"><span>✿</span><span class="close-x">x</span></div>
+                <textarea id="custom-message" placeholder="Write your letter here..."></textarea>
+                <button id="create-btn" onclick="generateLink()">Confirm & Copy Link</button>
+                <p id="link-status"></p>
+            </div>
+        </div>
+
+        <div id="screen-ask" class="screen">
+            <div class="window no-border">
+                <h2>Open the message?</h2>
+                <div id="action-area">
+                    <button id="yes-btn" onclick="showLetter()">Yes</button>
+                    <button id="no-btn" onmouseover="moveNo()" onclick="moveNo()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="screen-letter" class="screen">
+            <div class="window letter-box">
+                <div class="title-bar"><span>✉</span></div>
+                <div id="letter-content"></div>
+                <p id="letter-from"></p> <button class="return-btn" onclick="resetAll()">Return to Start</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
